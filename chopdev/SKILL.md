@@ -1,11 +1,17 @@
 ---
-name: ch-opinionated-dev
-description: Load this skill when writing or refactoring code to apply a set of opinionated structural guidelines — positive conditions over early exits, small single-purpose units, side effects pushed to the edges, and pure logic separated from impure logic.
+name: chopdev
+description: Load this skill when writing or refactoring code to apply a set of opinionated structural guidelines — positive conditions over early exits, small single-purpose units, side effects pushed to the edges, pure logic separated from impure logic, and never pushing secrets. Also provides the /chopdev command.
 ---
 
-# ch-opinionated-dev
+# chopdev
 
 Apply these guidelines when writing or refactoring code, in any programming language.
+
+## Commands
+
+### `/chopdev add <guideline>`
+
+Appends a new guideline to this skill's own SKILL.md. The remaining arguments after `add` are the guideline text. Number the new guideline after the current last one, keep it language-agnostic, and match the existing format: a `## N. Title` heading followed by a short explanatory paragraph.
 
 ## 1. Prefer a positive condition over an early exit
 
