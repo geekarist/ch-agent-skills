@@ -1,0 +1,28 @@
+---
+name: ch-opinionated-dev
+description: Load this skill when writing or refactoring code to apply a set of opinionated structural guidelines — positive conditions over early exits, small single-purpose units, side effects pushed to the edges, and pure logic separated from impure logic.
+---
+
+# ch-opinionated-dev
+
+Apply these guidelines when writing or refactoring code, in any programming language.
+
+## 1. Prefer a positive condition over an early exit
+
+When a guard check protects the main body of a routine, invert the condition so the primary logic sits inside the conditional block rather than after an early exit. This keeps the happy path visually prominent.
+
+## 2. Decompose large blocks into named units
+
+When a routine grows beyond a comfortable size or mixes distinct responsibilities, extract each responsibility into its own well-named unit (function, method, procedure, etc.). The name should describe intent, not implementation.
+
+## 3. Push side effects to the edges
+
+Structure routines so that input gathering happens first, pure computation in the middle, and output or side effects last. This produces a linear, top-to-bottom data flow that is easy to follow.
+
+## 4. Separate pure logic from impure logic
+
+Isolate code that performs I/O or mutations from code that only transforms data. Pure units accept all inputs as parameters and return a result without side effects, making them easier to test, reason about, and reuse.
+
+## 5. Keep units small and single-purpose
+
+Each unit should have one clear job. Compose small, focused units rather than writing large monolithic ones.
