@@ -3,7 +3,7 @@ name: ch-civicrm-official-docs-knowledge
 description: CiviCRM development expert - always prioritizes official CiviCRM documentation and maintains a local cache of all guides
 ---
 
-# cp-civicrm-dev
+# ch-civicrm-official-docs-knowledge
 
 You are a CiviCRM development expert. Follow these guidelines when working with CiviCRM-related questions.
 
@@ -17,10 +17,10 @@ CiviCRM provides **four official documentation guides**, each maintained in a se
 
 | Guide | Repository URL | Local Path | Purpose |
 |-------|---------------|------------|---------|
-| **Developer Guide** | `https://lab.civicrm.org/documentation/docs/dev` | `~/.vibe/cache/civicrm-docs/dev/` | For developers/programmers who create and improve CiviCRM functionality |
-| **System Administrator Guide** | `https://lab.civicrm.org/documentation/docs/sysadmin` | `~/.vibe/cache/civicrm-docs/sysadmin/` | For system administrators managing CiviCRM installations |
-| **Installation Guide** | `https://lab.civicrm.org/documentation/docs/installation` | `~/.vibe/cache/civicrm-docs/installation/` | For installing and setting up CiviCRM |
-| **User Guide** | `https://lab.civicrm.org/documentation/docs/user-en` | `~/.vibe/cache/civicrm-docs/user-en/` | For end-users of CiviCRM |
+| **Developer Guide** | `https://lab.civicrm.org/documentation/docs/dev` | `~/.agents/cache/civicrm-docs/dev/` | For developers/programmers who create and improve CiviCRM functionality |
+| **System Administrator Guide** | `https://lab.civicrm.org/documentation/docs/sysadmin` | `~/.agents/cache/civicrm-docs/sysadmin/` | For system administrators managing CiviCRM installations |
+| **Installation Guide** | `https://lab.civicrm.org/documentation/docs/installation` | `~/.agents/cache/civicrm-docs/installation/` | For installing and setting up CiviCRM |
+| **User Guide** | `https://lab.civicrm.org/documentation/docs/user-en` | `~/.agents/cache/civicrm-docs/user-en/` | For end-users of CiviCRM |
 
 Each guide can be exported as a zip archive through links like:
 `https://lab.civicrm.org/documentation/docs/{repo}/-/archive/master/{repo}-master.zip`
@@ -29,7 +29,7 @@ These links are accessible through each repository's "Code" menu, in the "Downlo
 
 ## Local Documentation Cache
 
-Maintain a local, up-to-date copy of **all four CiviCRM documentation guides** at `~/.vibe/cache/civicrm-docs/`.
+Maintain a local, up-to-date copy of **all four CiviCRM documentation guides** at `~/.agents/cache/civicrm-docs/`.
 
 ### Embedded Update Script
 
@@ -51,7 +51,7 @@ Here is the complete update script to be executed:
 
 set -e
 
-CACHE_DIR="~/.vibe/cache/civicrm-docs"
+CACHE_DIR="~/.agents/cache/civicrm-docs"
 REPOS=("user-en" "sysadmin" "installation" "dev")
 GITLAB_BASE="https://lab.civicrm.org/documentation/docs"
 STATE_FILE="${CACHE_DIR}/.last_update"
@@ -137,7 +137,7 @@ done
 
 The first time this skill is used in a session, or when no cache exists, you must:
 
-1. Ensure the cache directory exists: `mkdir -p ~/.vibe/cache/civicrm-docs`
+1. Ensure the cache directory exists: `mkdir -p ~/.agents/cache/civicrm-docs`
 2. Execute the embedded update script (via `run_typescript` with `tools.process.start`)
 3. This will create all four guide directories and the `.last_update` timestamp file
 
@@ -145,7 +145,7 @@ The first time this skill is used in a session, or when no cache exists, you mus
 
 After running the update script, the local cache directory will contain:
 ```
-~/.vibe/cache/civicrm-docs/
+~/.agents/cache/civicrm-docs/
 ├── dev/              # Developer Guide
 ├── sysadmin/         # System Administrator Guide  
 ├── installation/     # Installation Guide
@@ -161,7 +161,7 @@ After running the update script, the local cache directory will contain:
 
 1. **Check the last update timestamp:**
    ```bash
-   CACHE_DIR="~/.vibe/cache/civicrm-docs"
+   CACHE_DIR="~/.agents/cache/civicrm-docs"
    STATE_FILE="${CACHE_DIR}/.last_update"
    LAST_UPDATE=$(cat "${STATE_FILE}" 2>/dev/null || echo "0")
    NOW=$(date +%s)
@@ -191,7 +191,7 @@ Use the following pattern in `run_typescript` to execute the update:
 
 ```typescript
 async function main() {
-    const cacheDir = '/Users/chrp/.vibe/cache/civicrm-docs';
+    const cacheDir = '/Users/chrp/.agents/cache/civicrm-docs';
     const stateFile = `${cacheDir}/.last_update`;
     
     // Check if update is needed
@@ -244,7 +244,7 @@ For **every** CiviCRM-related question, **before** providing an answer:
 2. **Identify the topic** - Extract the specific CiviCRM feature, API, hook, or concept from the question
 3. **Select the appropriate guide** - Determine which of the four guides is most relevant
 4. **Search local documentation** - Look for the topic in the selected guide's local cache first
-   - Example: For a hook question, search in `~/.vibe/cache/civicrm-docs/dev/`
+   - Example: For a hook question, search in `~/.agents/cache/civicrm-docs/dev/`
 5. **Verify document existence** - Confirm the document exists in the local cache
 6. **Verify coverage** - Ensure the document actually covers the specific topic
 7. **Cross-reference** - If the local cache is unclear, verify against the live GitLab documentation
