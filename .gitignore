@@ -1,4 +1,4 @@
 *
 !.gitignore
-!chopdev/
-!chopdev/**
+!ch-opinionated-dev/
+!ch-opinionated-dev/**
