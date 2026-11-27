@@ -26,3 +26,7 @@ Isolate code that performs I/O or mutations from code that only transforms data.
 ## 5. Keep units small and single-purpose
 
 Each unit should have one clear job. Compose small, focused units rather than writing large monolithic ones.
+
+## 6. Never push secrets
+
+Before pushing a commit, check that it does not contain any secret. Examples of secrets to never push: API keys or tokens, account identifiers, passwords, personal user data, and any other credentials or sensitive information.
