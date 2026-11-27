@@ -1,4 +1,4 @@
 *
 !.gitignore
-!ch-opinionated-dev/
-!ch-opinionated-dev/**
+!ch-*/
+!ch-*/**
