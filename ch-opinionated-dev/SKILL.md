@@ -13,9 +13,9 @@ Apply these guidelines when writing or refactoring code, in any programming lang
 
 Appends a new guideline to this skill's own SKILL.md. The remaining arguments after `add` are the guideline text. Number the new guideline after the current last one, keep it language-agnostic, and match the existing format: a `## N. Title` heading followed by a short explanatory paragraph.
 
-## 1. Prefer a positive condition over an early exit
+## 1. Avoid the early-return pattern
 
-When a guard check protects the main body of a routine, invert the condition so the primary logic sits inside the conditional block rather than after an early exit. This keeps the happy path visually prominent.
+Do not use early returns (guard clauses that exit a routine before the main logic). When a guard check protects the main body of a routine, invert the condition so the primary logic sits inside the conditional block rather than after an early exit. This keeps the happy path visually prominent and avoids scattering multiple exit points across a function.
 
 ## 2. Decompose large blocks into named units
 
@@ -36,3 +36,11 @@ Each unit should have one clear job. Compose small, focused units rather than wr
 ## 6. Never push secrets
 
 Before pushing a commit, check that it does not contain any secret. Examples of secrets to never push: API keys or tokens, account identifiers, passwords, personal user data, and any other credentials or sensitive information.
+
+## 7. Confirm before committing and pushing
+
+Before committing changes, stop, show the intended commit message, and request confirmation. Before pushing local commits, stop, show the commits to push, and request confirmation.
+
+## 8. Rephrase the requirement before planning
+
+Before making a plan to implement a given requirement, restate it in your own words. This confirms you understood the requirement correctly and surfaces any ambiguity before any work begins.
