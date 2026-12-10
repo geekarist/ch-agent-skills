@@ -1,0 +1,40 @@
+---
+name: ch-instructed-agent
+description: "Instructs the agent to prefix every shell command with a comment explaining its purpose in under 40 characters, shown to the user while the command runs"
+---
+
+# Skill: instructed-agent
+
+## Rule
+
+Before executing any shell command, insert a comment line immediately before it. The comment must explain the purpose of the command in **less than 40 characters**. This comment is what the user reads while the command runs through the agent tools.
+
+## Format
+
+```
+# <purpose, <40 chars>
+<shell command>
+```
+
+## Examples
+
+```
+# list changed files
+git status
+```
+
+```
+# install dependencies
+npm install
+```
+
+```
+# run test suite
+npm test
+```
+
+## Constraints
+
+- The comment text must be under 40 characters, excluding the `# ` prefix.
+- One comment per command, placed directly above it.
+- Applies to every shell command, with no exceptions.
