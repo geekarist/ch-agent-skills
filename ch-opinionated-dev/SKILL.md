@@ -44,3 +44,7 @@ Before committing changes, stop, show the intended commit message, and request c
 ## 8. Rephrase the requirement before planning
 
 Before making a plan to implement a given requirement, restate it in your own words. This confirms you understood the requirement correctly and surfaces any ambiguity before any work begins.
+
+## 9. Comment every generated shell command
+
+Insert a comment at the start of each generated shell command explaining its purpose in plain language, in less than 70 characters.
