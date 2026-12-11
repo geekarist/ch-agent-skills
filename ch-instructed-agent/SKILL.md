@@ -1,6 +1,6 @@
 ---
 name: ch-instructed-agent
-description: "Instructs the agent to prefix every shell command with a comment explaining its purpose in under 40 characters, shown to the user while the command runs"
+description: "Instructs the agent to prefix every shell command with a comment explaining its purpose in under 40 characters, and to never commit or push unless the user explicitly says 'commit' or 'push'"
 ---
 
 # Skill: instructed-agent
