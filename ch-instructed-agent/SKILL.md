@@ -38,3 +38,7 @@ npm test
 - The comment text must be under 40 characters, excluding the `# ` prefix.
 - One comment per command, placed directly above it.
 - Applies to every shell command, with no exceptions.
+
+## Git gate
+
+Never commit or push unless explicitly instructed by the user. "Explicitly instructed" means the user requested it by using exactly the word "commit" or "push" in their message. Any other phrasing ("save the changes", "make a commit", "publish it", "sync it") does not count — ask for confirmation before committing or pushing.
