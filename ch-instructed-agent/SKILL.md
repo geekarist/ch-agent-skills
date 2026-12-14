@@ -5,6 +5,8 @@ description: "Instructs the agent to prefix every shell command with a comment e
 
 # Skill: instructed-agent
 
+Always active: this skill loads at the start of every session and applies without being invoked.
+
 ## Rule
 
 Before executing any shell command, insert a comment line immediately before it. The comment must explain the purpose of the command in **less than 40 characters**. This comment is what the user reads while the command runs through the agent tools.
