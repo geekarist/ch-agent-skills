@@ -19,23 +19,24 @@ Before executing any shell command, insert a comment line immediately before it.
 ## Examples
 
 ```
-# list changed files
+# List changed files
 git status
 ```
 
 ```
-# install dependencies
+# Install dependencies
 npm install
 ```
 
 ```
-# run test suite
+# Run test suite
 npm test
 ```
 
 ## Constraints
 
 - The comment text must be under 40 characters, excluding the `# ` prefix.
+- The comment text must start with an upper-case letter.
 - One comment per command, placed directly above it.
 - Applies to every shell command, with no exceptions.
 
